@@ -17,9 +17,12 @@ jobs:
 
       - name: Build
         run: |
-          unzip -oq SkyWars-v3.zip
-          cd "$(dirname "$(find . -name pom.xml | head -n 1)")"
-          mvn -B package
+          ls -l
+          Z=$(ls -S *.zip 2>/dev/null | head -n 1)
+          if [ -n "$Z" ]; then unzip -oq "$Z"; fi
+          P=$(find . -name pom.xml | head -n 1)
+          if [ -z "$P" ]; then echo "No code found. Upload SkyWars-v3.zip to the repo."; exit 1; fi
+          mvn -B -f "$P" package
 
       - uses: actions/upload-artifact@v7
         with:
